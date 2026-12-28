@@ -11,18 +11,6 @@ Roblox script for **RoChess!** by 1 Elo Chess (PlaceId `130878180532794`). It pl
 
 ---
 
-## Session handling (no filter)
-
-The old bot-only filter has been removed. The script plays **any live game session** the client exposes through `App.session`:
-
-- `session.kind == "bot"` (bot games), `session.kind == "online"` (rated/online games) and unknown kinds are all played.
-- Human/rated flags on a session (`rated`, `ranked`, `vsHuman`, `opponentIsHuman`, `isBot == false`) are no longer checked and never block play.
-- The window badge shows the session state: `BOT GAME`, `ONLINE GAME`, `GAME ACTIVE` (unknown kind) or `IDLE` (no session).
-- While a session is active the script thinks, draws the hint arrow and (with Auto Play on) sends the best move. When the game is over or there is no session, it waits for the next game.
-- Every think and every send still re-checks that the same session is still live: if the session changes mid-think, the stale move is discarded instead of being sent to the new game.
-- The script never starts games by itself and never touches the rated queue remote.
-
----
 
 ## Quick start
 
